@@ -19,7 +19,7 @@ router.post('/', async (req, res) => {
   if (provider === 'gemini' && !config.geminiApiKey) return res.status(503).json({ error: 'Gemini is not configured on this server.' });
 
   const controller = new AbortController();
-  req.on('close', () => { if (!res.writableEnded) controller.abort(); });
+  res.on('close', () => { if (!res.writableEnded) controller.abort(); });
   try {
     if (provider === 'gemini') {
       const answer = await generateGemini({ messages, model, signal: controller.signal });
@@ -29,12 +29,12 @@ router.post('/', async (req, res) => {
     res.set({ 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
     res.flushHeaders();
     await streamGroq({ messages, model, signal: controller.signal, onToken: (token) => {
-      if (!res.writableEnded) res.write(`data: ${JSON.stringify({ token })}\n\n`);
+      if (!res.writableEnded) res.write(`data: ${JSON.stringify({ token })}\\n\\n`);
     }});
-    if (!res.writableEnded) res.end('data: [DONE]\n\n');
+    if (!res.writableEnded) res.end('data: [DONE]\\n\\n');
   } catch (error) {
     if (res.headersSent) {
-      if (!res.writableEnded) { res.write(`data: ${JSON.stringify({ error: error.message || 'AI provider error' })}\n\n`); res.end(); }
+      if (!res.writableEnded) { res.write(`data: ${JSON.stringify({ error: error.message || 'AI provider error' })}\\n\\n`); res.end(); }
     } else {
       res.status(502).json({ error: error.message || 'AI provider request failed.' });
     }
