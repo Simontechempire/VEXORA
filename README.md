@@ -52,3 +52,13 @@ Authentication, server-side durable chat storage, billing, admin tools, public d
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Project policies and deployment
+
+- [Project rules](RULES.md)
+- [Contributing guide](CONTRIBUTING.md)
+- [Community code of conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Hosting guide](DEPLOYMENT.md)
+
+Read `DEPLOYMENT.md` before creating the Render and Vercel services. The frontend API URL in `apps/web/config.js` must be changed to the real Render URL after the API deployment. Provider keys belong only in Render environment variables.
