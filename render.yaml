@@ -2,9 +2,9 @@ services:
   - type: web
     name: vexora-api
     runtime: node
-    rootDir: apps/api
+    rootDir: .
     buildCommand: npm install
-    startCommand: npm start
+    startCommand: node index.js
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
