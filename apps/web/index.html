@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="description" content="VEXORA AI — Intelligence Beyond Limits. Ask, create, and explore with AI." />
+  <title>VEXORA AI — Intelligence Beyond Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="VEXORA home"><span class="brand-mark">V</span><span>VEXORA<span class="brand-ai"> AI</span></span></a>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat</button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active"><span>✧</span> AI Chat</button>
+      <button class="side-link" disabled title="Coming in a later release"><span>⌘</span> Explore models <small>SOON</small></button>
+      <div class="history-heading"><span class="side-label">RECENT CHATS</span><button id="clearHistory" title="Clear chat history">Clear</button></div>
+      <div class="history-list" id="historyList"><p class="history-empty">Your conversations will appear here.</p></div>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span id="connectionLabel">Checking connection…</span></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="topbar-title">AI Assistant <span class="beta">BETA</span></div>
+        <div class="topbar-right"><span class="secure-label">● Private session</span><div class="avatar">V</div></div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><span>V</span><i></i></div>
+          <p class="eyebrow">WELCOME TO VEXORA</p>
+          <h1>Intelligence beyond<br /><span>limits.</span></h1>
+          <p class="welcome-copy">A new way to think, create, and discover. What can I help you with today?</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain a complex topic in simple terms."><span>✧</span><b>Learn something</b><small>Break down complex ideas</small></button>
+            <button class="suggestion" data-prompt="Help me write a clear and engaging piece of content."><span>↗</span><b>Write anything</b><small>Turn ideas into words</small></button>
+            <button class="suggestion" data-prompt="Help me debug and improve this code: "><span>⌘</span><b>Build with code</b><small>Debug, explain, and create</small></button>
+            <button class="suggestion" data-prompt="Give me a practical step-by-step plan for: "><span>◈</span><b>Make a plan</b><small>Turn goals into action</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer-tools"><label for="providerSelect">MODEL PROVIDER</label><select id="providerSelect"><option value="groq">Groq</option><option value="gemini">Gemini</option></select><span id="modelStatus" class="model-status">Loading models…</span></div>
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="20000" placeholder="Message VEXORA…" aria-label="Message VEXORA"></textarea>
+          <button class="send-button" id="sendButton" type="submit" aria-label="Send message"><span>↑</span></button>
+        </form>
+        <p class="disclaimer">VEXORA AI can make mistakes. Verify important information. <span>© 2026 VEXORA AI</span></p>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

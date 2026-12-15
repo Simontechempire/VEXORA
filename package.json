@@ -1,0 +1,13 @@
+{
+  "name": "vexora-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VEXORA AI chatbot platform",
+  "workspaces": ["apps/api"],
+  "scripts": {
+    "start": "npm --workspace apps/api start",
+    "dev": "npm --workspace apps/api run dev",
+    "check": "npm --workspace apps/api run check"
+  },
+  "engines": { "node": ">=20" }
+}
