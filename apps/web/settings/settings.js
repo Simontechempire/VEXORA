@@ -31,7 +31,7 @@ if (backBtn) {
     if (currentPage) {
       showList();
     } else {
-      window.location.href = "../Index.html";
+      window.location.href = "../index.html";
     }
   });
 }
