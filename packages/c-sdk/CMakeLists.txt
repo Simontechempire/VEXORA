@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(vexora_c_sdk C)
+add_library(vexora STATIC src/vexora.c)
+target_include_directories(vexora PUBLIC include)
+target_compile_features(vexora PUBLIC c_std_11)

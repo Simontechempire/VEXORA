@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(vexora_cpp_sdk LANGUAGES CXX)
+add_library(vexora_cpp src/client.cpp)
+target_include_directories(vexora_cpp PUBLIC include)
+target_compile_features(vexora_cpp PUBLIC cxx_std_20)
