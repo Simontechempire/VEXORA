@@ -19,7 +19,7 @@ router.post('/', async (req, res) => {
   if (provider === 'gemini' && !config.geminiApiKey) return res.status(503).json({ error: 'Gemini is not configured on this server.' });
 
   const controller = new AbortController();
-  res.on('close', () => { if (!res.writableEnded) controller.abort(); });
+  req.on('close', () => { if (!res.writableEnded) controller.abort(); });
   try {
     if (provider === 'gemini') {
       const answer = await generateGemini({ messages, model, signal: controller.signal });
